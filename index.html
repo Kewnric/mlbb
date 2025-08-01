@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Draft & Synergy Helper</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-grid">
+        <div class="grid-item hero-pool-container">
+            <div class="container-header">
+                <h2>👑 Hero Pool</h2>
+                <input type="text" id="hero-pool-search" placeholder="Search heroes...">
+            </div>
+            <div id="hero-pool" class="hero-pool">
+                </div>
+        </div>
+
+        <div class="grid-item draft-container">
+            <div class="draft-section enemy-team">
+                <h2>Enemy Picks</h2>
+                <div id="enemy-picks" class="slots-container">
+                    <div class="slot" data-slot-index="0"></div>
+                    <div class="slot" data-slot-index="1"></div>
+                    <div class="slot" data-slot-index="2"></div>
+                    <div class="slot" data-slot-index="3"></div>
+                    <div class="slot" data-slot-index="4"></div>
+                </div>
+            </div>
+
+            <div class="draft-section our-team">
+                <h2>Our Team</h2>
+                <div id="our-picks" class="slots-container">
+                    <div class="slot" data-slot-index="0"></div>
+                    <div class="slot" data-slot-index="1"></div>
+                    <div class="slot" data-slot-index="2"></div>
+                    <div class="slot" data-slot-index="3"></div>
+                </div>
+            </div>
+
+            <div class="draft-section priority-picks-section">
+                <h2>Priority Jungler Pick</h2>
+                <div id="priority-pick-area" class="priority-pick-area">
+                     </div>
+            </div>
+             <div class="main-controls">
+                <button id="reset-button" class="control-btn">Reset Draft</button>
+            </div>
+        </div>
+
+        <div class="grid-item ranking-container">
+            <div class="container-header">
+                 <h2>Matchup Editor</h2>
+                <div class="jungler-selector">
+                    <select id="jungler-select"></select>
+                </div>
+            </div>
+            <p class="editor-instructions">
+                <b>Click a tier to activate it</b>, then click a hero below to assign them. Click a ranked hero to un-rank them.
+            </p>
+             <div class="tier-headers">
+                <h3 class="tier-title" data-tier="S">S</h3>
+                <h3 class="tier-title" data-tier="A">A</h3>
+                <h3 class="tier-title" data-tier="B">B</h3>
+                <h3 class="tier-title" data-tier="C">C</h3>
+                <h3 class="tier-title" data-tier="D">D</h3>
+            </div>
+            <div id="ranked-tiers-container" class="ranked-tiers-container">
+            </div>
+            <div class="unranked-section">
+                <div class="unranked-controls">
+                    <input type="text" id="unranked-search" placeholder="Search matchups...">
+                    <div id="role-filters" class="role-filters">
+                    </div>
+                </div>
+                <div class="tier-list unranked-list" id="tier-unranked" data-tier="unranked"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="comment-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="modal-title">Add Comment</h3>
+            <textarea id="comment-textarea" placeholder="Notes for this matchup... e.g., 'Bait his ultimate first.'"></textarea>
+            <div class="modal-actions">
+                <button id="save-comment-btn" class="control-btn">Save</button>
+                <button id="cancel-comment-btn" class="control-btn secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="floating-controls">
+        <button id="export-data-btn" class="control-btn" title="Export your matchup data to a file.">Export Data</button>
+        <label for="import-file-input" class="control-btn" title="Import matchup data from a file.">Import Data</label>
+        <input type="file" id="import-file-input" accept=".json" style="display: none;">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
